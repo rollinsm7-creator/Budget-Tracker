@@ -102,6 +102,11 @@
   .setup input{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;font-size:16px;margin:10px 0}
   footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.9}
   footer button{background:none;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:4px}
+  .names{border-top:1px solid var(--line);margin-top:22px;padding-top:16px}
+  .nameRow{display:flex;gap:9px;justify-content:center;margin:8px 0 4px}
+  .nameIn{flex:1;max-width:180px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 14px;font-size:14px;font-weight:600;text-align:center;color:var(--ink)}
+  .nameIn:focus{border-color:var(--ink)}
   @media (max-width:430px){
     .cell{min-height:52px}
     .when{width:80px;font-size:11px}
@@ -227,8 +232,18 @@
   </div>
 
   <footer>
-    Shared live — anything either of you changes shows up on both phones.<br />
-    You're using this as <b id="whoLabel">—</b>. <button id="swapWho">Switch</button><br />
+    Shared live — anything either of you changes shows up on both phones.
+
+    <div class="names">
+      <div class="eyebrow">Who lives here</div>
+      <div class="nameRow">
+        <input class="nameIn" id="nameA" type="text" aria-label="First person's name" placeholder="Your name" />
+        <input class="nameIn" id="nameB" type="text" aria-label="Second person's name" placeholder="Her name" />
+      </div>
+      Type over either name to change it — it updates the ledger too.<br />
+      You're using this as <b id="whoLabel">—</b>. <button id="swapWho">Switch</button>
+    </div>
+
     <button id="chgHouse">Use a different house code</button>
   </footer>
 </div>
@@ -468,6 +483,11 @@ function dayItems(dateStr){
 function render(){
   buildViews(); buildLegend();
   $("whoLabel").textContent = nameOf(who);
+  /* keep the name fields in sync, but never while someone's typing in them */
+  [["nameA","a"],["nameB","b"]].forEach(p=>{
+    const el=$(p[0]);
+    if(el && document.activeElement!==el) el.value = names[p[1]] || "";
+  });
 
   const first=new Date(viewY,viewM,1), lead=first.getDay();
   const days=new Date(viewY,viewM+1,0).getDate();
@@ -644,6 +664,19 @@ $("delEvt").onclick=()=>{
 $("prevM").onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--} closeForm(); render(); };
 $("nextM").onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++} closeForm(); render(); };
 $("showTpl").onchange=e=>{ showTpl=e.target.checked; render(); };
+[["nameA","a"],["nameB","b"]].forEach(p=>{
+  const el=$(p[0]);
+  el.onchange=()=>{
+    const v=el.value.trim();
+    if(!v){ el.value = names[p[1]] || ""; return; }
+    if(!root){ setStatus("Still connecting — try again in a second.",true); return; }
+    root.child("names/"+p[1]).set(v)
+      .then(()=>setStatus("Name saved."))
+      .catch(e=>setStatus("Couldn't save the name — "+e.message,true));
+  };
+  el.addEventListener("keydown", e=>{ if(e.key==="Enter") el.blur(); });
+});
+
 $("swapWho").onclick=()=>{
   who=other(); try{localStorage.setItem("ledger-who",who);}catch(e){}
   if(view==="mine"||view==="theirs") view = view==="mine"?"theirs":"mine";
