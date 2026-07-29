@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Household Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#14322B; --paper:#F7F6F1; --line:#DDD8CB; --muted:#5A5F58;
+    --warn:#E0A526; --over:#A63A2B; --card:#FFFFFF;
+    --family:#2E7D5B; --house:#A6642B; --forged:#4A4E8F;
+    --book:#7B3F5E; --fitness:#C58A1E; --kitchen:#3E7F86; --fixed:#8C8778;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);}
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:'Fraunces',serif;font-weight:700;font-size:30px;margin:4px 0 0;line-height:1.1}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+  select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+  button{font-family:inherit;cursor:pointer}
+  .navlink{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
+  .navlink:hover{color:var(--ink);border-color:var(--ink)}
+  .headRight{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+
+  /* who pills — same convention as the ledger */
+  .whoWrap{display:flex;gap:6px}
+  .who{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;
+    font-size:13px;font-weight:600;color:var(--ink)}
+  .who.on{background:var(--ink);color:var(--paper)}
+
+  /* month bar */
+  .monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0}
+  .monthbar .m{font-family:'Fraunces',serif;font-size:21px;font-weight:600}
+  .arrow{background:none;border:1.5px solid var(--line);border-radius:6px;width:36px;height:36px;
+    font-size:16px;color:var(--ink);line-height:1}
+  .arrow:hover{border-color:var(--ink)}
+
+  /* grid */
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 6px}
+  .dow div{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cell{background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:5px 4px 6px;
+    min-height:60px;display:flex;flex-direction:column;gap:4px;text-align:left}
+  .cell.off{background:#EFEDE4;border-style:dashed}
+  .cell.blank{background:none;border:none;pointer-events:none}
+  .cell.sel{border-color:var(--ink);border-width:2px;padding:4px 3px 5px}
+  .cell.today .num{background:var(--ink);color:var(--paper);border-radius:4px;padding:0 4px}
+  .num{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;align-self:flex-start}
+  .rails{display:flex;flex-direction:column;gap:2px;width:100%}
+  .rail{height:4px;border-radius:2px;opacity:.85}
+  .rail.ghost{opacity:.3}
+  .pin{font-size:9px;color:var(--muted);font-family:'IBM Plex Mono',monospace}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:14px 0 4px}
+  .lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+  .sw{width:12px;height:5px;border-radius:2px}
+  .toggle{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;color:var(--muted);cursor:pointer}
+  .toggle input{width:auto}
+
+  /* day panel */
+  .day{border-top:2px solid var(--ink);margin-top:26px;padding-top:14px}
+  .dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+  .daysub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);text-align:right}
+  .item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .item .bar{width:4px;align-self:stretch;min-height:30px;border-radius:2px;flex-shrink:0}
+  .item.ghost .bar{opacity:.38}
+  .item.ghost .title{color:var(--muted);font-weight:400}
+  .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);width:96px;flex-shrink:0;padding-top:1px}
+  .body{flex:1;min-width:0}
+  .title{font-size:15px;font-weight:500;line-height:1.3}
+  .note{font-size:13px;color:var(--muted);margin-top:2px}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .del{background:none;border:none;color:var(--over);font-size:20px;line-height:1;padding:0 2px;flex-shrink:0}
+  .empty{font-size:14px;color:var(--muted);padding:18px 0}
+
+  /* add form */
+  .add{margin-top:16px}
+  .addbtn{width:100%;background:var(--ink);color:var(--paper);border:none;border-radius:7px;
+    padding:13px;font-size:15px;font-weight:500}
+  .addbtn.sec{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+  .form{display:none;gap:10px;flex-direction:column;background:var(--card);border:1.5px solid var(--line);
+    border-radius:9px;padding:14px;margin-top:10px}
+  .form.open{display:flex}
+  .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .field input,.field select{width:100%;background:var(--card);border:1.5px solid var(--line);
+    border-radius:6px;padding:9px 10px;font-size:15px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .status{font-size:13px;color:var(--muted);min-height:18px;margin-top:8px}
+  .status.bad{color:var(--over)}
+  input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  .setup{max-width:560px;margin:40px auto;padding:0 18px;line-height:1.55}
+  .setup code{background:#EDEAE0;padding:2px 5px;border-radius:4px;font-size:13px;font-family:'IBM Plex Mono',monospace}
+  .setup input{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;font-size:16px;margin:10px 0}
+  footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.7}
+  @media (max-width:430px){
+    .cell{min-height:52px}
+    .when{width:80px;font-size:11px}
+    h1{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     Same Firebase project as the ledger. Nothing here needs editing.
+     The house code is NOT in this file — it's asked for once per
+     device and shared with the ledger, so it stays private even
+     though this file is public on GitHub.
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCV1QjeGagsodAp8QEZLbanYLmA12fceRU",
+    authDomain: "rollinsbudgettracker.firebaseapp.com",
+    databaseURL: "https://rollinsbudgettracker-default-rtdb.firebaseio.com",
+    projectId: "rollinsbudgettracker",
+    storageBucket: "rollinsbudgettracker.firebasestorage.app",
+    messagingSenderId: "85414227465",
+    appId: "1:85414227465:web:499780df1a57eec6b092d8"
+  };
+</script>
+
+<div id="setupScreen" class="setup" style="display:none">
+  <div class="eyebrow">Household calendar</div>
+  <h1>Couldn't connect</h1>
+  <p id="setupMsg">Check your connection and reload.</p>
+</div>
+
+<div id="houseScreen" class="setup" style="display:none">
+  <div class="eyebrow">Household calendar</div>
+  <h1>Enter your house code</h1>
+  <p>The same private code you use for the ledger. Letters, numbers and dashes, at least six characters.</p>
+  <input id="houseIn" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="your-shared-code" />
+  <button id="houseBtn" class="addbtn">Open the calendar</button>
+  <p style="font-size:13px;color:var(--muted)">You only do this once per device — it's remembered afterward.</p>
+</div>
+
+<div id="app" class="wrap" style="display:none">
+  <header>
+    <div>
+      <div class="eyebrow">Household calendar</div>
+      <h1>The month ahead</h1>
+    </div>
+    <div class="headRight">
+      <a class="navlink" href="index.html">← Ledger</a>
+      <div class="whoWrap" id="whoWrap"></div>
+    </div>
+  </header>
+
+  <div class="monthbar">
+    <button class="arrow" id="prevM" aria-label="Previous month">‹</button>
+    <div class="m" id="monthLabel">—</div>
+    <button class="arrow" id="nextM" aria-label="Next month">›</button>
+  </div>
+
+  <div class="dow"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="legend" id="legend"></div>
+
+  <label class="toggle">
+    <input type="checkbox" id="showTpl" checked />
+    Show the standing weekly rhythm
+  </label>
+
+  <div class="day">
+    <div class="dayhead">
+      <h2 id="dayTitle">—</h2>
+      <div class="daysub" id="dayKind"></div>
+    </div>
+    <div id="dayList"></div>
+
+    <div class="add">
+      <button class="addbtn sec" id="openForm">+ Add something to this day</button>
+      <div class="form" id="form">
+        <div class="field">
+          <label for="fTitle">What is it</label>
+          <input id="fTitle" type="text" placeholder="Zoo with Vinessa and the baby" />
+        </div>
+        <div class="two">
+          <div class="field"><label for="fStart">Starts</label><input id="fStart" type="time" value="09:00" /></div>
+          <div class="field"><label for="fEnd">Ends</label><input id="fEnd" type="time" value="11:00" /></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="fCat">Bucket</label><select id="fCat"></select></div>
+          <div class="field">
+            <label for="fRep">Repeats</label>
+            <select id="fRep">
+              <option value="none">Just this day</option>
+              <option value="weekly">Every week</option>
+              <option value="monthly">Every month</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fNote">Note (optional)</label>
+          <input id="fNote" type="text" placeholder="Pack the stroller and the good camera" />
+        </div>
+        <button class="addbtn" id="saveEvt">Add it</button>
+        <button class="addbtn sec" id="cancelEvt">Cancel</button>
+      </div>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <footer>
+    Shared live — anything either of you adds shows up on both phones within a second.<br />
+    <button id="chgHouse" style="background:none;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:6px">Use a different house code</button>
+  </footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+const CATS = {
+  family : {label:"Family",  color:"var(--family)"},
+  house  : {label:"House",   color:"var(--house)"},
+  forged : {label:"Forged",  color:"var(--forged)"},
+  book   : {label:"Book",    color:"var(--book)"},
+  fitness: {label:"Fitness", color:"var(--fitness)"},
+  kitchen: {label:"Kitchen", color:"var(--kitchen)"},
+  fixed  : {label:"Fixed",   color:"var(--fixed)"}
+};
+
+/* ——— the standing week (0 = Sunday) ——— */
+const WEEK = {
+  0:{kind:"Off — family day", items:[
+    ["05:30","06:00","fitness","Easy run, or sleep in","Recovery day. Your call in the moment."],
+    ["06:00","08:00","family","Baby duty","Vinessa sleeps in."],
+    ["08:00","09:30","family","Breakfast, all three of you",""],
+    ["09:30","11:00","kitchen","Grocery run for the days off",""],
+    ["11:00","13:00","family","Family block","Out of the house if you can."],
+    ["13:00","15:00","book","Book — nap window","Quiet work while she naps."],
+    ["15:00","18:00","family","Family block",""],
+    ["18:00","19:00","family","Bedtime routine",""],
+    ["19:00","20:30","family","Games with your brother",""],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  1:{kind:"Off — golf night", items:[
+    ["04:00","04:15","fitness","Up",""],
+    ["04:15","05:15","fitness","Workout",""],
+    ["05:15","06:00","fixed","Shower, coffee, look at the day",""],
+    ["06:00","08:00","family","Baby duty",""],
+    ["08:00","08:30","family","Breakfast",""],
+    ["08:30","12:00","house","House project — the big block","Your most productive 3.5 hours of the week."],
+    ["12:00","13:00","family","Lunch and baby time",""],
+    ["13:00","15:30","forged","Forged","Scripts, generation, publishing."],
+    ["15:30","16:30","family","Family, then get changed",""],
+    ["16:30","20:15","fixed","Golf league","Leave 4:30, home by 8:15."],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  2:{kind:"Off — prep day", items:[
+    ["04:30","04:45","fitness","Up",""],
+    ["04:45","05:45","fitness","Run",""],
+    ["06:00","08:00","family","Baby duty",""],
+    ["08:00","10:00","kitchen","Shop for the work week","Take the baby — Vinessa gets two hours."],
+    ["10:00","13:00","kitchen","Meal prep","Four dinners, four lunches."],
+    ["13:00","14:00","family","Lunch, reset",""],
+    ["14:00","16:30","house","House project — second block",""],
+    ["16:30","18:00","family","Family and dinner",""],
+    ["18:00","19:00","family","Bedtime routine — you lead",""],
+    ["19:00","20:30","book","Book",""],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  3:{kind:"Work day", items:[
+    ["04:00","04:15","fitness","Up",""],
+    ["04:15","05:15","fitness","Workout",""],
+    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
+    ["06:15","07:00","fixed","Drive in",""],
+    ["07:00","18:00","fixed","Work",""],
+    ["18:00","18:45","fixed","Drive home",""],
+    ["18:45","19:00","kitchen","Bottles",""],
+    ["19:00","19:45","family","Dinner and bedtime, together",""],
+    ["19:45","20:45","forged","Forged",""],
+    ["20:45","21:00","fixed","Wind down",""],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  4:{kind:"Work day", items:[
+    ["04:00","04:15","fitness","Up",""],
+    ["04:15","05:15","fitness","Workout",""],
+    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
+    ["06:15","07:00","fixed","Drive in",""],
+    ["07:00","18:00","fixed","Work",""],
+    ["18:00","18:45","fixed","Drive home",""],
+    ["18:45","19:00","kitchen","Bottles",""],
+    ["19:00","19:45","family","Dinner and bedtime, together",""],
+    ["19:45","20:45","book","Book",""],
+    ["20:45","21:00","fixed","Wind down",""],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  5:{kind:"Work day — no projects tonight", items:[
+    ["04:00","04:15","fitness","Up",""],
+    ["04:15","05:15","fitness","Workout",""],
+    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
+    ["06:15","07:00","fixed","Drive in",""],
+    ["07:00","18:00","fixed","Work",""],
+    ["18:00","18:45","fixed","Drive home",""],
+    ["18:45","19:00","kitchen","Bottles",""],
+    ["19:00","19:45","family","Dinner and bedtime, together",""],
+    ["19:45","21:00","family","Vinessa","No projects, no phone. This one is load-bearing."],
+    ["21:00","","fixed","Lights out",""]
+  ]},
+  6:{kind:"Work day", items:[
+    ["04:00","04:15","fitness","Up",""],
+    ["04:15","05:15","fitness","Workout",""],
+    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
+    ["06:15","07:00","fixed","Drive in",""],
+    ["07:00","18:00","fixed","Work",""],
+    ["18:00","18:45","fixed","Drive home",""],
+    ["18:45","19:00","kitchen","Bottles",""],
+    ["19:00","19:45","family","Dinner and bedtime, together",""],
+    ["19:45","20:45","forged","Forged, or games with your brother","Alternate weeks."],
+    ["20:45","21:00","fixed","Wind down",""],
+    ["21:00","","fixed","Lights out",""]
+  ]}
+};
+
+let db=null, HOUSE=null, who="a", names={a:"Person A",b:"Person B"};
+let events={}, showTpl=true;
+const now=new Date();
+let viewY=now.getFullYear(), viewM=now.getMonth(), selected=iso(now);
+
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function fromISO(s){const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function pretty(s){return fromISO(s).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}
+function hhmm(t){ if(!t) return ""; let [h,m]=t.split(":").map(Number);
+  const ap=h>=12?"pm":"am"; h=h%12||12; return h+(m?":"+pad(m):"")+ap; }
+function span(a,b){ return (!b||a===b) ? hhmm(a) : hhmm(a)+"–"+hhmm(b); }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function setStatus(t,bad){ $("status").textContent=t||""; $("status").className="status"+(bad?" bad":""); }
+
+/* ——— boot ——— */
+firebase.initializeApp(firebaseConfig);
+try { HOUSE = localStorage.getItem("ledger-house"); } catch(e) {}
+if (HOUSE) connect(); else $("houseScreen").style.display="block";
+
+$("houseBtn").onclick=()=>{
+  const v = $("houseIn").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-");
+  if (v.replace(/-/g,"").length < 6) { alert("Use at least 6 letters or numbers."); return; }
+  try { localStorage.setItem("ledger-house", v); } catch(e) {}
+  HOUSE = v; $("houseScreen").style.display="none"; connect();
+};
+$("houseIn").addEventListener("keydown", e => { if (e.key === "Enter") $("houseBtn").click(); });
+
+function connect(){
+  firebase.auth().signInAnonymously().then(()=>{
+    const root = firebase.database().ref("households/"+HOUSE);
+    db = root.child("calendar");
+    db.on("value", s => { events = s.val() || {}; render(); });
+    root.child("names").on("value", s => { const v=s.val(); if(v) names=v; render(); });
+    buildLegend(); buildCatSelect();
+    $("app").style.display="block";
+    render();
+  }).catch(e=>{
+    $("setupScreen").style.display="block";
+    $("setupMsg").textContent="Connection error: "+e.message+" — check that Anonymous sign-in is still enabled in Firebase.";
+  });
+}
+
+function buildLegend(){
+  $("legend").innerHTML = Object.keys(CATS).map(k =>
+    `<div class="lg"><span class="sw" style="background:${CATS[k].color}"></span>${CATS[k].label}</div>`).join("");
+}
+function buildCatSelect(){
+  $("fCat").innerHTML = Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k].label}</option>`).join("");
+  $("fCat").value="family";
+}
+
+/* ——— what's on a given day ——— */
+function savedFor(dateStr){
+  const d=fromISO(dateStr), out=[];
+  for(const id in events){
+    const e=events[id]; if(!e||!e.date) continue;
+    const base=fromISO(e.date);
+    if(base>d) continue;
+    let hit;
+    if(e.repeat==="weekly") hit = base.getDay()===d.getDay();
+    else if(e.repeat==="monthly") hit = base.getDate()===d.getDate();
+    else hit = e.date===dateStr;
+    if(hit) out.push(Object.assign({},e,{id}));
+  }
+  return out;
+}
+function templateFor(dateStr){
+  if(!showTpl) return [];
+  return (WEEK[fromISO(dateStr).getDay()].items||[]).map(r=>
+    ({start:r[0],end:r[1],cat:r[2],title:r[3],note:r[4],ghost:true}));
+}
+function allFor(dateStr){
+  return templateFor(dateStr).concat(savedFor(dateStr))
+    .sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+}
+
+/* ——— render ——— */
+function render(){
+  /* who pills */
+  const ww=$("whoWrap");
+  if(ww){ ww.innerHTML=""; ["a","b"].forEach(k=>{
+    const b=document.createElement("button");
+    b.className="who"+(who===k?" on":""); b.textContent=names[k]||("Person "+k.toUpperCase());
+    b.onclick=()=>{who=k;render();}; ww.appendChild(b);
+  }); }
+
+  const first=new Date(viewY,viewM,1), lead=first.getDay();
+  const days=new Date(viewY,viewM+1,0).getDate();
+  $("monthLabel").textContent=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+
+  let html="";
+  for(let i=0;i<lead;i++) html+='<div class="cell blank"></div>';
+  for(let d=1;d<=days;d++){
+    const ds=viewY+"-"+pad(viewM+1)+"-"+pad(d);
+    const dow=new Date(viewY,viewM,d).getDay();
+    const isOff=(dow===0||dow===1||dow===2);
+    const saved=savedFor(ds);
+    const seen=[];
+    allFor(ds).forEach(e=>{
+      if(e.cat==="fixed"||!CATS[e.cat]) return;
+      const hit=seen.find(s=>s.cat===e.cat);
+      if(!hit) seen.push({cat:e.cat,ghost:!!e.ghost});
+      else if(!e.ghost) hit.ghost=false;
+    });
+    const rails=seen.slice(0,4).map(s=>
+      `<div class="rail${s.ghost?" ghost":""}" style="background:${CATS[s.cat].color}"></div>`).join("");
+    html+=`<button class="cell${isOff?" off":""}${ds===selected?" sel":""}${ds===iso(now)?" today":""}" data-d="${ds}" aria-label="${pretty(ds)}">
+      <span class="num">${d}</span><span class="rails">${rails}</span>
+      ${saved.length?`<span class="pin">+${saved.length}</span>`:""}</button>`;
+  }
+  $("grid").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".cell[data-d]"), c=>{
+    c.onclick=()=>{ selected=c.dataset.d; render(); };
+  });
+  renderDay();
+}
+
+function renderDay(){
+  $("dayTitle").textContent=pretty(selected);
+  $("dayKind").textContent=WEEK[fromISO(selected).getDay()].kind;
+  const list=allFor(selected);
+  if(!list.length){
+    $("dayList").innerHTML='<div class="empty">Nothing here yet. Add the first thing below.</div>';
+    return;
+  }
+  $("dayList").innerHTML=list.map(e=>{
+    const col = CATS[e.cat] ? CATS[e.cat].color : "var(--fixed)";
+    const lab = CATS[e.cat] ? CATS[e.cat].label : "";
+    const stamp = e.by ? " · "+esc(names[e.by]||"") : "";
+    return `<div class="item${e.ghost?" ghost":""}">
+      <div class="bar" style="background:${col}"></div>
+      <div class="when">${span(e.start,e.end)}</div>
+      <div class="body">
+        <div class="title">${esc(e.title||"")}</div>
+        ${e.note?`<div class="note">${esc(e.note)}</div>`:""}
+        ${e.ghost?"":`<div class="note tag" style="color:${col}">${lab}${e.repeat&&e.repeat!=="none"?" · repeats "+e.repeat:""}${stamp}</div>`}
+      </div>
+      ${e.ghost?"":`<button class="del" data-id="${e.id}" aria-label="Remove ${esc(e.title||"")}">×</button>`}
+    </div>`;
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".del"), b=>{
+    b.onclick=()=>{
+      if(!confirm("Remove this from the calendar?")) return;
+      db.child(b.dataset.id).remove()
+        .then(()=>setStatus("Removed."))
+        .catch(e=>setStatus("Couldn't remove it — "+e.message,true));
+    };
+  });
+}
+
+/* ——— controls ——— */
+$("prevM").onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--} render(); };
+$("nextM").onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++} render(); };
+$("showTpl").onchange=e=>{ showTpl=e.target.checked; render(); };
+$("openForm").onclick=()=>{ $("form").classList.add("open"); $("openForm").style.display="none"; $("fTitle").focus(); };
+$("cancelEvt").onclick=()=>{ $("form").classList.remove("open"); $("openForm").style.display="block"; setStatus(""); };
+$("chgHouse").onclick=()=>{
+  if(confirm("Enter a different house code? Your data stays safe under the old code.")){
+    try{localStorage.removeItem("ledger-house");}catch(e){} location.reload();
+  }
+};
+$("saveEvt").onclick=()=>{
+  const title=$("fTitle").value.trim();
+  if(!title){ setStatus("Give it a name first.",true); return; }
+  if(!db){ setStatus("Still connecting — try again in a second.",true); return; }
+  db.push().set({
+    title, cat:$("fCat").value, date:selected,
+    start:$("fStart").value||"09:00", end:$("fEnd").value||"",
+    note:$("fNote").value.trim(), repeat:$("fRep").value,
+    by:who, created:Date.now()
+  }).then(()=>{
+    $("fTitle").value=""; $("fNote").value=""; $("fRep").value="none";
+    $("form").classList.remove("open"); $("openForm").style.display="block";
+    setStatus("Added to "+pretty(selected)+".");
+  }).catch(e=>setStatus("Couldn't save it — "+e.message,true));
+};
+</script>
+</body>
+</html>
