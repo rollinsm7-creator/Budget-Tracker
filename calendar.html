@@ -18,21 +18,19 @@
   .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   h1{font-family:'Fraunces',serif;font-weight:700;font-size:30px;margin:4px 0 0;line-height:1.1}
   h2{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0}
-  header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
   select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   button{font-family:inherit;cursor:pointer}
   .navlink{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--muted);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
   .navlink:hover{color:var(--ink);border-color:var(--ink)}
-  .headRight{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
 
-  /* who pills — same convention as the ledger */
-  .whoWrap{display:flex;gap:6px}
-  .who{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;
-    font-size:13px;font-weight:600;color:var(--ink)}
-  .who.on{background:var(--ink);color:var(--paper)}
+  /* whose-calendar switch */
+  .views{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+  .vbtn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;
+    font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+  .vbtn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 
-  /* month bar */
   .monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px;
     border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:12px 0}
   .monthbar .m{font-family:'Fraunces',serif;font-size:21px;font-weight:600}
@@ -40,7 +38,6 @@
     font-size:16px;color:var(--ink);line-height:1}
   .arrow:hover{border-color:var(--ink)}
 
-  /* grid */
   .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 6px}
   .dow div{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);text-align:center}
@@ -63,12 +60,13 @@
   .toggle{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;color:var(--muted);cursor:pointer}
   .toggle input{width:auto}
 
-  /* day panel */
   .day{border-top:2px solid var(--ink);margin-top:26px;padding-top:14px}
   .dayhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
   .daysub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);text-align:right}
-  .item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .item{display:flex;gap:11px;padding:11px 4px;border-bottom:1px solid var(--line);align-items:flex-start;
+    width:100%;background:none;border-left:none;border-right:none;border-top:none;text-align:left;border-radius:0}
+  .item:hover{background:#FBFAF6}
   .item .bar{width:4px;align-self:stretch;min-height:30px;border-radius:2px;flex-shrink:0}
   .item.ghost .bar{opacity:.38}
   .item.ghost .title{color:var(--muted);font-weight:400}
@@ -77,34 +75,38 @@
   .title{font-size:15px;font-weight:500;line-height:1.3}
   .note{font-size:13px;color:var(--muted);margin-top:2px}
   .tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-  .del{background:none;border:none;color:var(--over);font-size:20px;line-height:1;padding:0 2px;flex-shrink:0}
+  .chev{color:var(--line);font-size:17px;align-self:center;flex-shrink:0}
   .empty{font-size:14px;color:var(--muted);padding:18px 0}
 
-  /* add form */
   .add{margin-top:16px}
   .addbtn{width:100%;background:var(--ink);color:var(--paper);border:none;border-radius:7px;
     padding:13px;font-size:15px;font-weight:500}
   .addbtn.sec{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+  .addbtn.danger{background:none;color:var(--over);border:1.5px solid var(--over)}
   .form{display:none;gap:10px;flex-direction:column;background:var(--card);border:1.5px solid var(--line);
     border-radius:9px;padding:14px;margin-top:10px}
   .form.open{display:flex}
+  .formhead{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:2px}
   .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;
     text-transform:uppercase;color:var(--muted);margin-bottom:5px}
   .field input,.field select{width:100%;background:var(--card);border:1.5px solid var(--line);
     border-radius:6px;padding:9px 10px;font-size:15px}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .scope{background:#F1EFE7;border-radius:7px;padding:11px;font-size:13px;color:var(--muted);line-height:1.5}
+  .scope .field{margin-top:8px}
   .status{font-size:13px;color:var(--muted);min-height:18px;margin-top:8px}
   .status.bad{color:var(--over)}
   input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
   .setup{max-width:560px;margin:40px auto;padding:0 18px;line-height:1.55}
-  .setup code{background:#EDEAE0;padding:2px 5px;border-radius:4px;font-size:13px;font-family:'IBM Plex Mono',monospace}
   .setup input{width:100%;border:1.5px solid var(--line);border-radius:6px;padding:10px;font-size:16px;margin:10px 0}
-  footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.7}
+  footer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:28px;line-height:1.9}
+  footer button{background:none;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:4px}
   @media (max-width:430px){
     .cell{min-height:52px}
     .when{width:80px;font-size:11px}
     h1{font-size:26px}
+    .vbtn{padding:6px 11px;font-size:12.5px}
   }
 </style>
 </head>
@@ -112,9 +114,8 @@
 
 <!-- ═══════════════════════════════════════════════════════════════
      Same Firebase project as the ledger. Nothing here needs editing.
-     The house code is NOT in this file — it's asked for once per
-     device and shared with the ledger, so it stays private even
-     though this file is public on GitHub.
+     The house code is asked for once per device and shared with the
+     ledger, so it stays private even though this file is public.
      ═══════════════════════════════════════════════════════════════ -->
 <script>
   const firebaseConfig = {
@@ -149,11 +150,10 @@
       <div class="eyebrow">Household calendar</div>
       <h1>The month ahead</h1>
     </div>
-    <div class="headRight">
-      <a class="navlink" href="index.html">← Ledger</a>
-      <div class="whoWrap" id="whoWrap"></div>
-    </div>
+    <a class="navlink" href="index.html">← Ledger</a>
   </header>
+
+  <div class="views" id="views"></div>
 
   <div class="monthbar">
     <button class="arrow" id="prevM" aria-label="Previous month">‹</button>
@@ -181,6 +181,7 @@
     <div class="add">
       <button class="addbtn sec" id="openForm">+ Add something to this day</button>
       <div class="form" id="form">
+        <div class="formhead" id="formHead">Add something</div>
         <div class="field">
           <label for="fTitle">What is it</label>
           <input id="fTitle" type="text" placeholder="Zoo with Vinessa and the baby" />
@@ -191,20 +192,34 @@
         </div>
         <div class="two">
           <div class="field"><label for="fCat">Bucket</label><select id="fCat"></select></div>
-          <div class="field">
-            <label for="fRep">Repeats</label>
-            <select id="fRep">
-              <option value="none">Just this day</option>
-              <option value="weekly">Every week</option>
-              <option value="monthly">Every month</option>
-            </select>
-          </div>
+          <div class="field"><label for="fOwner">Whose is it</label><select id="fOwner"></select></div>
+        </div>
+        <div class="field" id="repWrap">
+          <label for="fRep">Repeats</label>
+          <select id="fRep">
+            <option value="none">Just this day</option>
+            <option value="weekly">Every week</option>
+            <option value="monthly">Every month</option>
+          </select>
         </div>
         <div class="field">
           <label for="fNote">Note (optional)</label>
           <input id="fNote" type="text" placeholder="Pack the stroller and the good camera" />
         </div>
+
+        <div class="scope" id="scopeWrap" style="display:none">
+          This block is part of your standing week.
+          <div class="field">
+            <label for="fScope">Apply the change to</label>
+            <select id="fScope">
+              <option value="day">Just this day</option>
+              <option value="always">Every week from now on</option>
+            </select>
+          </div>
+        </div>
+
         <button class="addbtn" id="saveEvt">Add it</button>
+        <button class="addbtn danger" id="delEvt" style="display:none">Remove it</button>
         <button class="addbtn sec" id="cancelEvt">Cancel</button>
       </div>
     </div>
@@ -212,8 +227,9 @@
   </div>
 
   <footer>
-    Shared live — anything either of you adds shows up on both phones within a second.<br />
-    <button id="chgHouse" style="background:none;border:none;color:var(--muted);font-size:12.5px;text-decoration:underline;padding:6px">Use a different house code</button>
+    Shared live — anything either of you changes shows up on both phones.<br />
+    You're using this as <b id="whoLabel">—</b>. <button id="swapWho">Switch</button><br />
+    <button id="chgHouse">Use a different house code</button>
   </footer>
 </div>
 
@@ -233,101 +249,108 @@ const CATS = {
   fixed  : {label:"Fixed",   color:"var(--fixed)"}
 };
 
-/* ——— the standing week (0 = Sunday) ——— */
+/* ——— THE STANDING WEEK (0 = Sunday) ————————————————————————————
+   Each row: [start, end, bucket, title, note, whose]
+   whose is "me" (the person the standing week belongs to) or "both".
+   You can edit any of this from inside the app — changes made with
+   "every week from now on" are saved to the database and win over
+   what's written here.                                            */
 const WEEK = {
   0:{kind:"Off — family day", items:[
-    ["05:30","06:00","fitness","Easy run, or sleep in","Recovery day. Your call in the moment."],
-    ["06:00","08:00","family","Baby duty","Vinessa sleeps in."],
-    ["08:00","09:30","family","Breakfast, all three of you",""],
-    ["09:30","11:00","kitchen","Grocery run for the days off",""],
-    ["11:00","13:00","family","Family block","Out of the house if you can."],
-    ["13:00","15:00","book","Book — nap window","Quiet work while she naps."],
-    ["15:00","18:00","family","Family block",""],
-    ["18:00","19:00","family","Bedtime routine",""],
-    ["19:00","20:30","family","Games with your brother",""],
-    ["21:00","","fixed","Lights out",""]
+    ["05:30","06:00","fitness","Easy run, or sleep in","Recovery day. Your call in the moment.","me"],
+    ["06:00","08:00","family","Baby duty","Vinessa sleeps in.","me"],
+    ["08:00","09:30","family","Breakfast, all three of you","","both"],
+    ["09:30","11:00","kitchen","Grocery run for the days off","","me"],
+    ["11:00","13:00","family","Family block","Out of the house if you can.","both"],
+    ["13:00","15:00","book","Book — nap window","Quiet work while she naps.","me"],
+    ["15:00","18:00","family","Family block","","both"],
+    ["18:00","19:00","family","Bedtime routine","","both"],
+    ["19:00","20:30","family","Games with your brother","","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   1:{kind:"Off — golf night", items:[
-    ["04:00","04:15","fitness","Up",""],
-    ["04:15","05:15","fitness","Workout",""],
-    ["05:15","06:00","fixed","Shower, coffee, look at the day",""],
-    ["06:00","08:00","family","Baby duty",""],
-    ["08:00","08:30","family","Breakfast",""],
-    ["08:30","12:00","house","House project — the big block","Your most productive 3.5 hours of the week."],
-    ["12:00","13:00","family","Lunch and baby time",""],
-    ["13:00","15:30","forged","Forged","Scripts, generation, publishing."],
-    ["15:30","16:30","family","Family, then get changed",""],
-    ["16:30","20:15","fixed","Golf league","Leave 4:30, home by 8:15."],
-    ["21:00","","fixed","Lights out",""]
+    ["04:00","04:15","fitness","Up","","me"],
+    ["04:15","05:15","fitness","Workout","","me"],
+    ["05:15","06:00","fixed","Shower, coffee, look at the day","","me"],
+    ["06:00","08:00","family","Baby duty","","me"],
+    ["08:00","08:30","family","Breakfast","","both"],
+    ["08:30","12:00","house","House project — the big block","Your most productive 3.5 hours of the week.","me"],
+    ["12:00","13:00","family","Lunch and baby time","","both"],
+    ["13:00","15:30","forged","Forged","Scripts, generation, publishing.","me"],
+    ["15:30","16:30","family","Family, then get changed","","both"],
+    ["16:30","20:15","fixed","Golf league","Leave 4:30, home by 8:15.","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   2:{kind:"Off — prep day", items:[
-    ["04:30","04:45","fitness","Up",""],
-    ["04:45","05:45","fitness","Run",""],
-    ["06:00","08:00","family","Baby duty",""],
-    ["08:00","10:00","kitchen","Shop for the work week","Take the baby — Vinessa gets two hours."],
-    ["10:00","13:00","kitchen","Meal prep","Four dinners, four lunches."],
-    ["13:00","14:00","family","Lunch, reset",""],
-    ["14:00","16:30","house","House project — second block",""],
-    ["16:30","18:00","family","Family and dinner",""],
-    ["18:00","19:00","family","Bedtime routine — you lead",""],
-    ["19:00","20:30","book","Book",""],
-    ["21:00","","fixed","Lights out",""]
+    ["04:30","04:45","fitness","Up","","me"],
+    ["04:45","05:45","fitness","Run","","me"],
+    ["06:00","08:00","family","Baby duty","","me"],
+    ["08:00","10:00","kitchen","Shop for the work week","Take the baby — Vinessa gets two hours.","me"],
+    ["10:00","13:00","kitchen","Meal prep","Four dinners, four lunches.","me"],
+    ["13:00","14:00","family","Lunch, reset","","both"],
+    ["14:00","16:30","house","House project — second block","","me"],
+    ["16:30","18:00","family","Family and dinner","","both"],
+    ["18:00","19:00","family","Bedtime routine — you lead","","me"],
+    ["19:00","20:30","book","Book","","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   3:{kind:"Work day", items:[
-    ["04:00","04:15","fitness","Up",""],
-    ["04:15","05:15","fitness","Workout",""],
-    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
-    ["06:15","07:00","fixed","Drive in",""],
-    ["07:00","18:00","fixed","Work",""],
-    ["18:00","18:45","fixed","Drive home",""],
-    ["18:45","19:00","kitchen","Bottles",""],
-    ["19:00","19:45","family","Dinner and bedtime, together",""],
-    ["19:45","20:45","forged","Forged",""],
-    ["20:45","21:00","fixed","Wind down",""],
-    ["21:00","","fixed","Lights out",""]
+    ["04:00","04:15","fitness","Up","","me"],
+    ["04:15","05:15","fitness","Workout","","me"],
+    ["05:15","06:10","fixed","Shower, breakfast, pack","","me"],
+    ["06:15","07:00","fixed","Drive in","","me"],
+    ["07:00","18:00","fixed","Work","","me"],
+    ["18:00","18:45","fixed","Drive home","","me"],
+    ["18:45","19:00","kitchen","Bottles","","me"],
+    ["19:00","19:45","family","Dinner and bedtime, together","","both"],
+    ["19:45","20:45","forged","Forged","","me"],
+    ["20:45","21:00","fixed","Wind down","","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   4:{kind:"Work day", items:[
-    ["04:00","04:15","fitness","Up",""],
-    ["04:15","05:15","fitness","Workout",""],
-    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
-    ["06:15","07:00","fixed","Drive in",""],
-    ["07:00","18:00","fixed","Work",""],
-    ["18:00","18:45","fixed","Drive home",""],
-    ["18:45","19:00","kitchen","Bottles",""],
-    ["19:00","19:45","family","Dinner and bedtime, together",""],
-    ["19:45","20:45","book","Book",""],
-    ["20:45","21:00","fixed","Wind down",""],
-    ["21:00","","fixed","Lights out",""]
+    ["04:00","04:15","fitness","Up","","me"],
+    ["04:15","05:15","fitness","Workout","","me"],
+    ["05:15","06:10","fixed","Shower, breakfast, pack","","me"],
+    ["06:15","07:00","fixed","Drive in","","me"],
+    ["07:00","18:00","fixed","Work","","me"],
+    ["18:00","18:45","fixed","Drive home","","me"],
+    ["18:45","19:00","kitchen","Bottles","","me"],
+    ["19:00","19:45","family","Dinner and bedtime, together","","both"],
+    ["19:45","20:45","book","Book","","me"],
+    ["20:45","21:00","fixed","Wind down","","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   5:{kind:"Work day — no projects tonight", items:[
-    ["04:00","04:15","fitness","Up",""],
-    ["04:15","05:15","fitness","Workout",""],
-    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
-    ["06:15","07:00","fixed","Drive in",""],
-    ["07:00","18:00","fixed","Work",""],
-    ["18:00","18:45","fixed","Drive home",""],
-    ["18:45","19:00","kitchen","Bottles",""],
-    ["19:00","19:45","family","Dinner and bedtime, together",""],
-    ["19:45","21:00","family","Vinessa","No projects, no phone. This one is load-bearing."],
-    ["21:00","","fixed","Lights out",""]
+    ["04:00","04:15","fitness","Up","","me"],
+    ["04:15","05:15","fitness","Workout","","me"],
+    ["05:15","06:10","fixed","Shower, breakfast, pack","","me"],
+    ["06:15","07:00","fixed","Drive in","","me"],
+    ["07:00","18:00","fixed","Work","","me"],
+    ["18:00","18:45","fixed","Drive home","","me"],
+    ["18:45","19:00","kitchen","Bottles","","me"],
+    ["19:00","19:45","family","Dinner and bedtime, together","","both"],
+    ["19:45","21:00","family","Vinessa","No projects, no phone. This one is load-bearing.","both"],
+    ["21:00","","fixed","Lights out","","both"]
   ]},
   6:{kind:"Work day", items:[
-    ["04:00","04:15","fitness","Up",""],
-    ["04:15","05:15","fitness","Workout",""],
-    ["05:15","06:10","fixed","Shower, breakfast, pack",""],
-    ["06:15","07:00","fixed","Drive in",""],
-    ["07:00","18:00","fixed","Work",""],
-    ["18:00","18:45","fixed","Drive home",""],
-    ["18:45","19:00","kitchen","Bottles",""],
-    ["19:00","19:45","family","Dinner and bedtime, together",""],
-    ["19:45","20:45","forged","Forged, or games with your brother","Alternate weeks."],
-    ["20:45","21:00","fixed","Wind down",""],
-    ["21:00","","fixed","Lights out",""]
+    ["04:00","04:15","fitness","Up","","me"],
+    ["04:15","05:15","fitness","Workout","","me"],
+    ["05:15","06:10","fixed","Shower, breakfast, pack","","me"],
+    ["06:15","07:00","fixed","Drive in","","me"],
+    ["07:00","18:00","fixed","Work","","me"],
+    ["18:00","18:45","fixed","Drive home","","me"],
+    ["18:45","19:00","kitchen","Bottles","","me"],
+    ["19:00","19:45","family","Dinner and bedtime, together","","both"],
+    ["19:45","20:45","forged","Forged, or games with your brother","Alternate weeks.","me"],
+    ["20:45","21:00","fixed","Wind down","","me"],
+    ["21:00","","fixed","Lights out","","both"]
   ]}
 };
 
-let db=null, HOUSE=null, who="a", names={a:"Person A",b:"Person B"};
-let events={}, showTpl=true;
+let db=null, root=null, HOUSE=null;
+let who="a", names={a:"Person A",b:"Person B"}, tplOwner="a";
+let events={}, tplOv={}, showTpl=true, view="all";
+let editing=null;                       /* null | {kind:"event",id} | {kind:"tpl",key} */
 const now=new Date();
 let viewY=now.getFullYear(), viewM=now.getMonth(), selected=iso(now);
 
@@ -335,15 +358,18 @@ function pad(n){return String(n).padStart(2,"0")}
 function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 function fromISO(s){const p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function pretty(s){return fromISO(s).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})}
-function hhmm(t){ if(!t) return ""; let [h,m]=t.split(":").map(Number);
+function hhmm(t){ if(!t) return ""; let h=+t.split(":")[0], m=+t.split(":")[1];
   const ap=h>=12?"pm":"am"; h=h%12||12; return h+(m?":"+pad(m):"")+ap; }
 function span(a,b){ return (!b||a===b) ? hhmm(a) : hhmm(a)+"–"+hhmm(b); }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function setStatus(t,bad){ $("status").textContent=t||""; $("status").className="status"+(bad?" bad":""); }
+function other(){ return who==="a"?"b":"a" }
+function nameOf(k){ return names[k] || ("Person "+String(k).toUpperCase()) }
+function ownerOf(e){ return e.owner==="me" ? tplOwner : (e.owner||tplOwner) }
 
 /* ——— boot ——— */
 firebase.initializeApp(firebaseConfig);
-try { HOUSE = localStorage.getItem("ledger-house"); } catch(e) {}
+try { HOUSE = localStorage.getItem("ledger-house"); who = localStorage.getItem("ledger-who") || "a"; } catch(e) {}
 if (HOUSE) connect(); else $("houseScreen").style.display="block";
 
 $("houseBtn").onclick=()=>{
@@ -356,11 +382,13 @@ $("houseIn").addEventListener("keydown", e => { if (e.key === "Enter") $("houseB
 
 function connect(){
   firebase.auth().signInAnonymously().then(()=>{
-    const root = firebase.database().ref("households/"+HOUSE);
+    root = firebase.database().ref("households/"+HOUSE);
     db = root.child("calendar");
     db.on("value", s => { events = s.val() || {}; render(); });
+    root.child("calendarTemplate").on("value", s => { tplOv = s.val() || {}; render(); });
+    root.child("calendarOwner").on("value", s => { tplOwner = s.val() || "a"; render(); });
     root.child("names").on("value", s => { const v=s.val(); if(v) names=v; render(); });
-    buildLegend(); buildCatSelect();
+    buildCatSelect();
     $("app").style.display="block";
     render();
   }).catch(e=>{
@@ -369,16 +397,50 @@ function connect(){
   });
 }
 
-function buildLegend(){
-  $("legend").innerHTML = Object.keys(CATS).map(k =>
-    `<div class="lg"><span class="sw" style="background:${CATS[k].color}"></span>${CATS[k].label}</div>`).join("");
-}
 function buildCatSelect(){
   $("fCat").innerHTML = Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k].label}</option>`).join("");
   $("fCat").value="family";
 }
+function buildOwnerSelect(sel){
+  $("fOwner").innerHTML =
+    `<option value="${who}">${esc(nameOf(who))}</option>` +
+    `<option value="${other()}">${esc(nameOf(other()))}</option>` +
+    `<option value="both">Both of us</option>`;
+  $("fOwner").value = sel || who;
+}
+function buildViews(){
+  const opts=[["all","Everything"],["mine",nameOf(who)],["theirs",nameOf(other())],["both","Together"]];
+  $("views").innerHTML = opts.map(o=>
+    `<button class="vbtn${view===o[0]?" on":""}" data-v="${o[0]}">${esc(o[1])}</button>`).join("");
+  Array.prototype.forEach.call($("views").querySelectorAll(".vbtn"), b=>{
+    b.onclick=()=>{ view=b.dataset.v; render(); };
+  });
+}
+function buildLegend(){
+  $("legend").innerHTML = Object.keys(CATS).map(k =>
+    `<div class="lg"><span class="sw" style="background:${CATS[k].color}"></span>${CATS[k].label}</div>`).join("");
+}
+function inView(e){
+  const o=ownerOf(e);
+  if(view==="all") return true;
+  if(view==="both") return o==="both";
+  if(view==="mine") return o===who || o==="both";
+  return o===other() || o==="both";
+}
 
 /* ——— what's on a given day ——— */
+function templateRows(dateStr){
+  const dow=fromISO(dateStr).getDay();
+  const out=[];
+  (WEEK[dow].items||[]).forEach((r,i)=>{
+    const key=dow+"-"+i;
+    let row={key,start:r[0],end:r[1],cat:r[2],title:r[3],note:r[4],owner:r[5]||"me",ghost:true};
+    const ov=tplOv[key];
+    if(ov){ if(ov.hidden) return; row=Object.assign(row,ov); }
+    out.push(row);
+  });
+  return out;
+}
 function savedFor(dateStr){
   const d=fromISO(dateStr), out=[];
   for(const id in events){
@@ -393,25 +455,19 @@ function savedFor(dateStr){
   }
   return out;
 }
-function templateFor(dateStr){
-  if(!showTpl) return [];
-  return (WEEK[fromISO(dateStr).getDay()].items||[]).map(r=>
-    ({start:r[0],end:r[1],cat:r[2],title:r[3],note:r[4],ghost:true}));
-}
-function allFor(dateStr){
-  return templateFor(dateStr).concat(savedFor(dateStr))
-    .sort((a,b)=>(a.start||"").localeCompare(b.start||""));
+function dayItems(dateStr){
+  const saved=savedFor(dateStr);
+  const replaced={};
+  saved.forEach(e=>{ if(e.replaces) replaced[e.replaces]=1; });
+  const tpl = showTpl ? templateRows(dateStr).filter(t=>!replaced[t.key]) : [];
+  const real = saved.filter(e=>!e.hidden);
+  return tpl.concat(real).sort((a,b)=>(a.start||"").localeCompare(b.start||""));
 }
 
 /* ——— render ——— */
 function render(){
-  /* who pills */
-  const ww=$("whoWrap");
-  if(ww){ ww.innerHTML=""; ["a","b"].forEach(k=>{
-    const b=document.createElement("button");
-    b.className="who"+(who===k?" on":""); b.textContent=names[k]||("Person "+k.toUpperCase());
-    b.onclick=()=>{who=k;render();}; ww.appendChild(b);
-  }); }
+  buildViews(); buildLegend();
+  $("whoLabel").textContent = nameOf(who);
 
   const first=new Date(viewY,viewM,1), lead=first.getDay();
   const days=new Date(viewY,viewM+1,0).getDate();
@@ -423,9 +479,10 @@ function render(){
     const ds=viewY+"-"+pad(viewM+1)+"-"+pad(d);
     const dow=new Date(viewY,viewM,d).getDay();
     const isOff=(dow===0||dow===1||dow===2);
-    const saved=savedFor(ds);
+    const list=dayItems(ds).filter(inView);
+    const extras=list.filter(e=>!e.ghost).length;
     const seen=[];
-    allFor(ds).forEach(e=>{
+    list.forEach(e=>{
       if(e.cat==="fixed"||!CATS[e.cat]) return;
       const hit=seen.find(s=>s.cat===e.cat);
       if(!hit) seen.push({cat:e.cat,ghost:!!e.ghost});
@@ -435,11 +492,11 @@ function render(){
       `<div class="rail${s.ghost?" ghost":""}" style="background:${CATS[s.cat].color}"></div>`).join("");
     html+=`<button class="cell${isOff?" off":""}${ds===selected?" sel":""}${ds===iso(now)?" today":""}" data-d="${ds}" aria-label="${pretty(ds)}">
       <span class="num">${d}</span><span class="rails">${rails}</span>
-      ${saved.length?`<span class="pin">+${saved.length}</span>`:""}</button>`;
+      ${extras?`<span class="pin">+${extras}</span>`:""}</button>`;
   }
   $("grid").innerHTML=html;
   Array.prototype.forEach.call(document.querySelectorAll(".cell[data-d]"), c=>{
-    c.onclick=()=>{ selected=c.dataset.d; render(); };
+    c.onclick=()=>{ selected=c.dataset.d; closeForm(); render(); };
   });
   renderDay();
 }
@@ -447,61 +504,155 @@ function render(){
 function renderDay(){
   $("dayTitle").textContent=pretty(selected);
   $("dayKind").textContent=WEEK[fromISO(selected).getDay()].kind;
-  const list=allFor(selected);
+  const list=dayItems(selected).filter(inView);
   if(!list.length){
-    $("dayList").innerHTML='<div class="empty">Nothing here yet. Add the first thing below.</div>';
+    $("dayList").innerHTML='<div class="empty">Nothing here in this view. Add something below, or switch to Everything.</div>';
     return;
   }
-  $("dayList").innerHTML=list.map(e=>{
+  $("dayList").innerHTML=list.map((e,i)=>{
     const col = CATS[e.cat] ? CATS[e.cat].color : "var(--fixed)";
     const lab = CATS[e.cat] ? CATS[e.cat].label : "";
-    const stamp = e.by ? " · "+esc(names[e.by]||"") : "";
-    return `<div class="item${e.ghost?" ghost":""}">
-      <div class="bar" style="background:${col}"></div>
-      <div class="when">${span(e.start,e.end)}</div>
-      <div class="body">
-        <div class="title">${esc(e.title||"")}</div>
-        ${e.note?`<div class="note">${esc(e.note)}</div>`:""}
-        ${e.ghost?"":`<div class="note tag" style="color:${col}">${lab}${e.repeat&&e.repeat!=="none"?" · repeats "+e.repeat:""}${stamp}</div>`}
-      </div>
-      ${e.ghost?"":`<button class="del" data-id="${e.id}" aria-label="Remove ${esc(e.title||"")}">×</button>`}
-    </div>`;
+    const o = ownerOf(e);
+    const oname = o==="both" ? "Both" : nameOf(o);
+    const rep = e.repeat && e.repeat!=="none" ? " · repeats "+e.repeat : "";
+    return `<button class="item${e.ghost?" ghost":""}" data-i="${i}">
+      <span class="bar" style="background:${col}"></span>
+      <span class="when">${span(e.start,e.end)}</span>
+      <span class="body">
+        <span class="title" style="display:block">${esc(e.title||"")}</span>
+        ${e.note?`<span class="note" style="display:block">${esc(e.note)}</span>`:""}
+        <span class="note tag" style="display:block;color:${col}">${lab} · ${esc(oname)}${rep}</span>
+      </span>
+      <span class="chev">›</span>
+    </button>`;
   }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll(".del"), b=>{
-    b.onclick=()=>{
-      if(!confirm("Remove this from the calendar?")) return;
-      db.child(b.dataset.id).remove()
-        .then(()=>setStatus("Removed."))
-        .catch(e=>setStatus("Couldn't remove it — "+e.message,true));
-    };
+  Array.prototype.forEach.call($("dayList").querySelectorAll(".item"), b=>{
+    b.onclick=()=>openEditor(list[+b.dataset.i]);
   });
 }
 
+/* ——— the form ——— */
+function closeForm(){
+  editing=null;
+  $("form").classList.remove("open");
+  $("openForm").style.display="block";
+  setStatus("");
+}
+function openEditor(e){
+  editing = e.ghost ? {kind:"tpl", key:e.key} : {kind:"event", id:e.id};
+  $("formHead").textContent = e.ghost ? "Edit this standing block" : "Edit this";
+  $("fTitle").value=e.title||""; $("fStart").value=e.start||"";
+  $("fEnd").value=e.end||""; $("fCat").value=e.cat||"family";
+  $("fNote").value=e.note||"";
+  buildOwnerSelect(ownerOf(e));
+  $("fRep").value=e.repeat||"none";
+  $("repWrap").style.display = e.ghost ? "none" : "block";
+  $("scopeWrap").style.display = e.ghost ? "block" : "none";
+  $("fScope").value="day";
+  $("saveEvt").textContent="Save changes";
+  $("delEvt").style.display="block";
+  $("delEvt").textContent = e.ghost ? "Remove this block" : "Remove it";
+  $("form").classList.add("open"); $("openForm").style.display="none";
+  setStatus(""); $("fTitle").focus();
+}
+$("openForm").onclick=()=>{
+  editing=null;
+  $("formHead").textContent="Add something";
+  $("fTitle").value=""; $("fNote").value=""; $("fRep").value="none";
+  $("fStart").value="09:00"; $("fEnd").value="11:00"; $("fCat").value="family";
+  buildOwnerSelect(who);
+  $("repWrap").style.display="block";
+  $("scopeWrap").style.display="none";
+  $("saveEvt").textContent="Add it";
+  $("delEvt").style.display="none";
+  $("form").classList.add("open"); $("openForm").style.display="none";
+  $("fTitle").focus();
+};
+$("cancelEvt").onclick=closeForm;
+
+function formValues(){
+  return {
+    title: $("fTitle").value.trim(),
+    start: $("fStart").value||"09:00",
+    end:   $("fEnd").value||"",
+    cat:   $("fCat").value,
+    owner: $("fOwner").value,
+    note:  $("fNote").value.trim()
+  };
+}
+
+$("saveEvt").onclick=()=>{
+  const v=formValues();
+  if(!v.title){ setStatus("Give it a name first.",true); return; }
+  if(!db){ setStatus("Still connecting — try again in a second.",true); return; }
+
+  /* editing a standing-week block */
+  if(editing && editing.kind==="tpl"){
+    if($("fScope").value==="always"){
+      root.child("calendarTemplate/"+editing.key).set(v)
+        .then(()=>{ closeForm(); setStatus("Updated in your standing week."); })
+        .catch(e=>setStatus("Couldn't save — "+e.message,true));
+    }else{
+      db.push().set(Object.assign({}, v, {
+        date:selected, repeat:"none", replaces:editing.key, by:who, created:Date.now()
+      })).then(()=>{ closeForm(); setStatus("Changed for "+pretty(selected)+" only."); })
+        .catch(e=>setStatus("Couldn't save — "+e.message,true));
+    }
+    return;
+  }
+
+  /* editing a real event */
+  if(editing && editing.kind==="event"){
+    db.child(editing.id).update(Object.assign({}, v, {repeat:$("fRep").value, editedBy:who, edited:Date.now()}))
+      .then(()=>{ closeForm(); setStatus("Saved."); })
+      .catch(e=>setStatus("Couldn't save — "+e.message,true));
+    return;
+  }
+
+  /* brand new */
+  db.push().set(Object.assign({}, v, {
+    date:selected, repeat:$("fRep").value, by:who, created:Date.now()
+  })).then(()=>{ closeForm(); setStatus("Added to "+pretty(selected)+"."); })
+    .catch(e=>setStatus("Couldn't save — "+e.message,true));
+};
+
+$("delEvt").onclick=()=>{
+  if(!editing) return;
+  if(editing.kind==="event"){
+    if(!confirm("Remove this from the calendar?")) return;
+    db.child(editing.id).remove()
+      .then(()=>{ closeForm(); setStatus("Removed."); })
+      .catch(e=>setStatus("Couldn't remove it — "+e.message,true));
+    return;
+  }
+  /* standing block */
+  const always = $("fScope").value==="always";
+  const msg = always ? "Remove this block from every week?" : "Remove this block from "+pretty(selected)+"?";
+  if(!confirm(msg)) return;
+  if(always){
+    root.child("calendarTemplate/"+editing.key).set({hidden:true})
+      .then(()=>{ closeForm(); setStatus("Removed from your standing week."); })
+      .catch(e=>setStatus("Couldn't save — "+e.message,true));
+  }else{
+    db.push().set({date:selected, replaces:editing.key, hidden:true, repeat:"none", by:who, created:Date.now()})
+      .then(()=>{ closeForm(); setStatus("Cleared for "+pretty(selected)+"."); })
+      .catch(e=>setStatus("Couldn't save — "+e.message,true));
+  }
+};
+
 /* ——— controls ——— */
-$("prevM").onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--} render(); };
-$("nextM").onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++} render(); };
+$("prevM").onclick=()=>{ viewM--; if(viewM<0){viewM=11;viewY--} closeForm(); render(); };
+$("nextM").onclick=()=>{ viewM++; if(viewM>11){viewM=0;viewY++} closeForm(); render(); };
 $("showTpl").onchange=e=>{ showTpl=e.target.checked; render(); };
-$("openForm").onclick=()=>{ $("form").classList.add("open"); $("openForm").style.display="none"; $("fTitle").focus(); };
-$("cancelEvt").onclick=()=>{ $("form").classList.remove("open"); $("openForm").style.display="block"; setStatus(""); };
+$("swapWho").onclick=()=>{
+  who=other(); try{localStorage.setItem("ledger-who",who);}catch(e){}
+  if(view==="mine"||view==="theirs") view = view==="mine"?"theirs":"mine";
+  render();
+};
 $("chgHouse").onclick=()=>{
   if(confirm("Enter a different house code? Your data stays safe under the old code.")){
     try{localStorage.removeItem("ledger-house");}catch(e){} location.reload();
   }
-};
-$("saveEvt").onclick=()=>{
-  const title=$("fTitle").value.trim();
-  if(!title){ setStatus("Give it a name first.",true); return; }
-  if(!db){ setStatus("Still connecting — try again in a second.",true); return; }
-  db.push().set({
-    title, cat:$("fCat").value, date:selected,
-    start:$("fStart").value||"09:00", end:$("fEnd").value||"",
-    note:$("fNote").value.trim(), repeat:$("fRep").value,
-    by:who, created:Date.now()
-  }).then(()=>{
-    $("fTitle").value=""; $("fNote").value=""; $("fRep").value="none";
-    $("form").classList.remove("open"); $("openForm").style.display="block";
-    setStatus("Added to "+pretty(selected)+".");
-  }).catch(e=>setStatus("Couldn't save it — "+e.message,true));
 };
 </script>
 </body>
