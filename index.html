@@ -17,6 +17,10 @@
   .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
   h1{font-family:'Fraunces',serif;font-weight:700;font-size:30px;margin:4px 0 0;line-height:1.1}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+  .headRight{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+  .navlink{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;border-bottom:1.5px solid var(--line);padding-bottom:3px;white-space:nowrap}
+  .navlink:hover{color:var(--ink);border-color:var(--ink)}
   select,input,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
   .month{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
   .balance{display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:20px}
@@ -147,7 +151,10 @@
       <div class="eyebrow">Household ledger</div>
       <h1 id="monthTitle"></h1>
     </div>
-    <select id="monthSel" class="month" aria-label="Choose month"></select>
+    <div class="headRight">
+      <a class="navlink" href="calendar.html">Calendar →</a>
+      <select id="monthSel" class="month" aria-label="Choose month"></select>
+    </div>
   </header>
 
   <section class="balance">
